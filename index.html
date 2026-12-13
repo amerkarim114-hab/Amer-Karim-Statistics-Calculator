@@ -1,188 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amer Karim — Statistics for Lab Data</title>
-<style>
-:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
-h1{font-size:22px;margin:0 0 6px}
-header p{color:var(--dim);margin:0;font-size:14px}
-main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card h2{font-size:16px;margin:0 0 4px}
-.card .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
-input,textarea{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;font-family:inherit}
-input{width:100px}
-textarea{width:100%;min-height:64px}
-table.gt{border-collapse:collapse;margin-bottom:10px}
-table.gt th{color:var(--dim);font-size:13px;font-weight:500;text-align:left;padding:0 8px 4px 0}
-table.gt td{padding:2px 8px 2px 0}
-button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
-button:hover{filter:brightness(1.08)}
-.out{margin-top:12px;font-size:15px}
-.out table{border-collapse:collapse;width:100%}
-.out td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.out td:first-child{color:var(--dim);width:42%}
-.err{color:#ff8a8a}
-footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
-</style>
+<meta name="description" content="Mean, median, mode, spread, quartiles, grouped frequency tables, correlation and the least-squares line, by Amer Karim.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<header class="masthead">
   <h1>Statistics for Lab Data</h1>
-  <p>Mean, median, mode, spread, quartiles and outliers, grouped frequency tables, correlation and the least-squares line. Built for school physics lab reports and the Thanawiya statistics work by Amer Karim.</p>
+  <p class="lede">Mean, median, mode, spread, quartiles and outliers, grouped frequency tables, correlation and the least-squares line. Built for school physics lab reports and the Thanawiya statistics work by Amer Karim.</p>
 </header>
+
 <main>
-  <section class="card">
+  <section class="panel">
     <h2>1. Describe a set of readings</h2>
-    <p class="hint">Paste or type the readings separated by commas or spaces. Population standard deviation is the usual one for a set of repeated measurements of the same quantity.</p>
-    <textarea id="data">2, 4, 4, 4, 5, 5, 7, 9</textarea>
-    <div class="row" style="margin-top:10px">
-      <button id="btnDescribe">Describe</button>
-      <button id="btnSpread">Spread and quartiles</button>
+    <p class="note">Paste or type the readings separated by commas or spaces. Population standard deviation is the usual one for a set of repeated measurements of the same quantity.</p>
+    <label class="stacked" for="data">Readings
+      <textarea id="data" rows="3">2, 4, 4, 4, 5, 5, 7, 9</textarea>
+    </label>
+    <div class="actions">
+      <button type="button" id="btnDescribe">Describe</button>
+      <button type="button" id="btnSpread">Spread and quartiles</button>
     </div>
-    <div class="out" id="outDescribe"></div>
-    <div class="out" id="outSpread"></div>
+    <dl class="result" id="out-describe" hidden></dl>
+    <dl class="result" id="out-spread" hidden></dl>
   </section>
 
-  <section class="card">
+  <section class="panel">
     <h2>2. Grouped frequency table</h2>
-    <p class="hint">Up to five classes with equal width. Leave a row empty to skip it. The median class is the one that contains the middle reading.</p>
-    <table class="gt">
-      <tr><th>From</th><th>To</th><th>Frequency</th></tr>
-      <tr><td><input id="g0l" type="number" value="0" step="any"></td><td><input id="g0u" type="number" value="10" step="any"></td><td><input id="g0f" type="number" value="5" step="any"></td></tr>
-      <tr><td><input id="g1l" type="number" value="10" step="any"></td><td><input id="g1u" type="number" value="20" step="any"></td><td><input id="g1f" type="number" value="10" step="any"></td></tr>
-      <tr><td><input id="g2l" type="number" value="20" step="any"></td><td><input id="g2u" type="number" value="30" step="any"></td><td><input id="g2f" type="number" value="5" step="any"></td></tr>
-      <tr><td><input id="g3l" type="number" step="any"></td><td><input id="g3u" type="number" step="any"></td><td><input id="g3f" type="number" step="any"></td></tr>
-      <tr><td><input id="g4l" type="number" step="any"></td><td><input id="g4u" type="number" step="any"></td><td><input id="g4f" type="number" step="any"></td></tr>
+    <p class="note">Up to five classes with equal width. Leave a row empty to skip it. The median class is the one that contains the middle reading.</p>
+    <table class="classes">
+      <thead>
+        <tr><th>From</th><th>To</th><th>Frequency</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><input id="g0l" type="number" value="0" step="any" aria-label="Class 1 from"></td><td><input id="g0u" type="number" value="10" step="any" aria-label="Class 1 to"></td><td><input id="g0f" type="number" value="5" step="any" aria-label="Class 1 frequency"></td></tr>
+        <tr><td><input id="g1l" type="number" value="10" step="any" aria-label="Class 2 from"></td><td><input id="g1u" type="number" value="20" step="any" aria-label="Class 2 to"></td><td><input id="g1f" type="number" value="10" step="any" aria-label="Class 2 frequency"></td></tr>
+        <tr><td><input id="g2l" type="number" value="20" step="any" aria-label="Class 3 from"></td><td><input id="g2u" type="number" value="30" step="any" aria-label="Class 3 to"></td><td><input id="g2f" type="number" value="5" step="any" aria-label="Class 3 frequency"></td></tr>
+        <tr><td><input id="g3l" type="number" step="any" aria-label="Class 4 from"></td><td><input id="g3u" type="number" step="any" aria-label="Class 4 to"></td><td><input id="g3f" type="number" step="any" aria-label="Class 4 frequency"></td></tr>
+        <tr><td><input id="g4l" type="number" step="any" aria-label="Class 5 from"></td><td><input id="g4u" type="number" step="any" aria-label="Class 5 to"></td><td><input id="g4f" type="number" step="any" aria-label="Class 5 frequency"></td></tr>
+      </tbody>
     </table>
-    <button id="btnGrouped">Grouped statistics</button>
-    <div class="out" id="outGrouped"></div>
+    <button type="button" id="btnGrouped">Grouped statistics</button>
+    <dl class="result" id="out-grouped" hidden></dl>
   </section>
 
-  <section class="card">
+  <section class="panel">
     <h2>3. Correlation and best-fit line</h2>
-    <p class="hint">Two lists of the same length, one x value per matching y value. r near 1 or −1 means a strong straight-line relationship.</p>
-    <label>x values<textarea id="xs">1, 2, 3, 4</textarea></label>
-    <label style="margin-top:8px">y values<textarea id="ys">2, 4, 6, 8</textarea></label>
-    <div class="row" style="margin-top:10px"><button id="btnFit">Fit the line</button></div>
-    <div class="out" id="outFit"></div>
+    <p class="note">Two lists of the same length, one x value per matching y value. r near 1 or −1 means a strong straight-line relationship.</p>
+    <div class="fields">
+      <label for="xs">x values
+        <textarea id="xs" rows="2">1, 2, 3, 4</textarea>
+      </label>
+      <label for="ys">y values
+        <textarea id="ys" rows="2">2, 4, 6, 8</textarea>
+      </label>
+    </div>
+    <button type="button" id="btnFit">Fit the line</button>
+    <dl class="result" id="out-fit" hidden></dl>
   </section>
 </main>
-<footer>Amer Karim · statistics tool · results rounded to 4 decimals.</footer>
+
+<footer class="colophon">
+  <p>Amer Karim · statistics tool · results rounded to 4 decimals.</p>
+</footer>
+
 <script src="lib.js"></script>
-<script>
-function $(id){ return document.getElementById(id); }
-function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
-function fmt(v, dp){
-  if (v === null || v === undefined || !isFinite(v)) return '—';
-  var d = (dp === undefined) ? 4 : dp;
-  var p = Math.pow(10, d);
-  var r = Math.round(v * p) / p;
-  if (Object.is(r, -0)) r = 0;
-  return String(r);
-}
-function table(el, pairs){
-  var h = '<table>';
-  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
-  el.innerHTML = h + '</table>';
-}
-function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
-function parseList(text){
-  var parts = String(text).split(/[,\s;]+/), out = [];
-  for (var i = 0; i < parts.length; i++) {
-    if (!parts[i]) continue;
-    var v = Number(parts[i]);
-    if (!isFinite(v)) return { ok: false, reason: '"' + parts[i] + '" is not a number' };
-    out.push(v);
-  }
-  return { ok: true, values: out };
-}
-
-$('btnDescribe').onclick = function(){
-  var p = parseList($('data').value);
-  if (!p.ok) { fail($('outDescribe'), p.reason); return; }
-  if (!p.values.length) { fail($('outDescribe'), 'Enter at least one reading.'); return; }
-  var a = p.values, m = StatLib.mode(a);
-  table($('outDescribe'), [
-    ['Readings', String(a.length)],
-    ['Mean', fmt(StatLib.mean(a))],
-    ['Median', fmt(StatLib.median(a))],
-    ['Mode', m.single !== null ? fmt(m.single) + ' (appears ' + m.count + ' times)' : m.values.map(fmt).join(' , ') + ' (each appears ' + m.count + ' times)'],
-    ['Smallest / largest', fmt(Math.min.apply(null, a)) + ' / ' + fmt(Math.max.apply(null, a))],
-    ['Range', fmt(StatLib.range(a))],
-    ['Standard deviation (population)', fmt(StatLib.sd(a))],
-    ['Standard deviation (sample)', fmt(StatLib.sd(a, true))]
-  ]);
-};
-
-$('btnSpread').onclick = function(){
-  var p = parseList($('data').value);
-  if (!p.ok) { fail($('outSpread'), p.reason); return; }
-  if (!p.values.length) { fail($('outSpread'), 'Enter at least one reading.'); return; }
-  var a = p.values, out = StatLib.outliersByIQR(a);
-  var q1 = StatLib.percentile(a, 25), q3 = StatLib.percentile(a, 75);
-  table($('outSpread'), [
-    ['First quartile Q1', fmt(q1)],
-    ['Third quartile Q3', fmt(q3)],
-    ['Interquartile range', fmt(q3 - q1)],
-    ['Variance (population)', fmt(StatLib.variance(a))],
-    ['Variance (sample)', fmt(StatLib.variance(a, true))],
-    ['Standard error of the mean', fmt(StatLib.sd(a, true) / Math.sqrt(a.length))],
-    ['Outliers (1.5 IQR rule)', out.length ? out.map(fmt).join(' , ') : 'none'],
-    ['Spread as % of mean', StatLib.mean(a) ? fmt(100 * StatLib.sd(a) / Math.abs(StatLib.mean(a)), 2) + ' %' : '—']
-  ]);
-};
-
-$('btnGrouped').onclick = function(){
-  var classes = [];
-  for (var i = 0; i < 5; i++) {
-    var l = num('g' + i + 'l'), u = num('g' + i + 'u'), f = num('g' + i + 'f');
-    var blank = !isFinite(l) && !isFinite(u) && !isFinite(f);
-    if (blank) continue;
-    if (!isFinite(l) || !isFinite(u) || !isFinite(f)) { fail($('outGrouped'), 'Class ' + (i + 1) + ' needs a lower bound, an upper bound and a frequency.'); return; }
-    if (u <= l) { fail($('outGrouped'), 'Class ' + (i + 1) + ' upper bound must be greater than its lower bound.'); return; }
-    if (f < 0) { fail($('outGrouped'), 'Class ' + (i + 1) + ' frequency cannot be negative.'); return; }
-    classes.push({ l: l, u: u, f: f });
-  }
-  if (!classes.length) { fail($('outGrouped'), 'Fill in at least one class row.'); return; }
-  var g = StatLib.groupedMean(classes), md = StatLib.groupedMedian(classes);
-  if (!g.n) { fail($('outGrouped'), 'Total frequency is zero.'); return; }
-  var rows = [
-    ['Classes used', String(classes.length)],
-    ['Total frequency', String(g.n)],
-    ['Mean', fmt(g.mean)],
-    ['Median', fmt(md.median) + ' (in class ' + (md.classIndex + 1) + ')'],
-    ['Standard deviation', fmt(StatLib.groupedSD(classes))],
-    ['Variance', fmt(StatLib.groupedVariance(classes))]
-  ];
-  table($('outGrouped'), rows);
-};
-
-$('btnFit').onclick = function(){
-  var px = parseList($('xs').value), py = parseList($('ys').value);
-  if (!px.ok) { fail($('outFit'), 'x list: ' + px.reason); return; }
-  if (!py.ok) { fail($('outFit'), 'y list: ' + py.reason); return; }
-  if (px.values.length !== py.values.length) { fail($('outFit'), 'x has ' + px.values.length + ' values and y has ' + py.values.length + ': they must match.'); return; }
-  var r = StatLib.regression(px.values, py.values);
-  if (!r.ok) { fail($('outFit'), r.reason); return; }
-  var strength = Math.abs(r.r) > 0.9 ? 'very strong' : (Math.abs(r.r) > 0.7 ? 'strong' : (Math.abs(r.r) > 0.4 ? 'moderate' : 'weak'));
-  table($('outFit'), [
-    ['Pairs', String(px.values.length)],
-    ['Slope m', fmt(r.m)],
-    ['Intercept b', fmt(r.b)],
-    ['Line', 'y = ' + fmt(r.m) + 'x ' + (r.b < 0 ? '− ' : '+ ') + fmt(Math.abs(r.b))],
-    ['Correlation r', fmt(r.r)],
-    ['r²', fmt(r.r2)],
-    ['Relationship', strength + ', ' + (r.r > 0 ? 'positive' : 'negative')]
-  ]);
-};
-</script>
+<script type="module" src="app.mjs"></script>
 </body>
 </html>
