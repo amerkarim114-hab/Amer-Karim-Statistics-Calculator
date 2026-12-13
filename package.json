@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-statistics-for-lab-data",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Statistics for lab data: describe, spread, grouped tables and least-squares fit, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "verify": "python3 verify.py"
+  },
+  "author": "Amer Karim"
+}
