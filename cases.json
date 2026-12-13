@@ -1,0 +1,126 @@
+[
+  {
+    "name": "describeExample",
+    "input": "describe 2 4 4 4 5 5 7 9",
+    "expected": [
+      8.0,
+      40.0,
+      5.0,
+      4.5,
+      4.0,
+      3.0,
+      2.0,
+      2.138089935299395,
+      2.0,
+      9.0,
+      7.0
+    ]
+  },
+  {
+    "name": "describeSingle",
+    "input": "describe 7",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "describeTie",
+    "input": "describe 1 2 2 3 3",
+    "expected": [
+      5.0,
+      11.0,
+      2.2,
+      2.0,
+      2.0,
+      2.0,
+      0.7483314773547882,
+      0.8366600265340756,
+      1.0,
+      3.0,
+      2.0
+    ]
+  },
+  {
+    "name": "spreadExample",
+    "input": "spread 2 4 4 4 5 5 7 9",
+    "expected": [
+      4.0,
+      5.5,
+      1.5,
+      1.75,
+      7.75,
+      1.0
+    ]
+  },
+  {
+    "name": "spreadNoOutliers",
+    "input": "spread 1 2 3 4",
+    "expected": [
+      1.75,
+      3.25,
+      1.5,
+      -0.5,
+      5.5,
+      0.0
+    ]
+  },
+  {
+    "name": "groupedThreeClasses",
+    "input": "grouped 0 10 5 10 20 10 20 30 5",
+    "expected": [
+      20.0,
+      15.0,
+      15.0,
+      7.0710678118654755,
+      10.0
+    ]
+  },
+  {
+    "name": "groupedUnequalWidth",
+    "input": "grouped 0 10 1 10 30 1",
+    "expected": "UNEQUAL_CLASS_WIDTH"
+  },
+  {
+    "name": "fitPerfect",
+    "input": "fit 4 1 2 3 4 2 4 6 8",
+    "expected": [
+      1.0,
+      2.0,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "name": "fitNegative",
+    "input": "fit 4 1 2 3 4 8 6 4 2",
+    "expected": [
+      -1.0,
+      -2.0,
+      10.0,
+      1.0
+    ]
+  },
+  {
+    "name": "fitVertical",
+    "input": "fit 3 2 2 2 1 2 3",
+    "expected": "VERTICAL_LINE"
+  },
+  {
+    "name": "fitMismatch",
+    "input": "fit 4 1 2 3 4 2 4 6",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "emptyDescribe",
+    "input": "describe",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "badToken",
+    "input": "describe 1 two 3",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "unknownMode",
+    "input": "nope 1 2",
+    "expected": "UNKNOWN_MODE"
+  }
+]
