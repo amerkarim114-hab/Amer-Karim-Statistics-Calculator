@@ -94,3 +94,13 @@ button:hover { background: #8bbaff; }
   .result { grid-template-columns: 1fr; }
   .result dd { text-align: left; }
 }
+
+/* Pearl laboratory theme */
+:root{--ink:#f1f7f5;--muted:#b4c9c3;--card:#16352e;--line:#376358;--accent:#80d9b8;--field:#0b211d}
+body{background:radial-gradient(circle at 15% 0%,#205445 0%,#091e19 55%) fixed}
+.panel{border-radius:18px;box-shadow:0 8px 24px #06130e33}
+button{transition:transform .18s ease,filter .18s ease}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.fields{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}button:hover{transform:none}}
